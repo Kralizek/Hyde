@@ -1,4 +1,5 @@
-﻿using Hyde.Commands.Post;
+﻿using Hyde.Commands.Page;
+using Hyde.Commands.Post;
 using Hyde.Utilities;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -68,22 +69,24 @@ app.Configure(config =>
             .WithExample(new[] { "post", "delete", "--draft" });
     });
     
-    // config.AddBranch("page", page =>
-    // {
-    //     page.SetDescription("Manage pages");
-    //     
-    //     page.AddCommand<CreatePageCommand>("create")
-    //         .WithDescription("Creates a page");
-    //     
-    //     page.AddCommand<ListPageCommand>("list")
-    //         .WithDescription("Lists all available pages");
-    //     
-    //     page.AddCommand<ViewPageCommand>("view")
-    //         .WithDescription("View a page");
-    //     
-    //     page.AddCommand<DeletePageCommand>("delete")
-    //         .WithDescription("Deletes a page");
-    // });
+    config.AddBranch("page", page =>
+    {
+        page.SetDescription("Manage pages");
+
+        // page.AddCommand<CreatePageCommand>("create")
+        //     .WithDescription("Creates a page");
+
+        page.AddCommand<ListPageCommand>("list")
+            .WithDescription("Lists all available pages in _pages")
+            .WithExample(new[] { "page", "list" })
+            .WithExample(new[] { "page", "list", "--site", "/path/to/your/site" });
+
+        // page.AddCommand<ViewPageCommand>("view")
+        //     .WithDescription("View a page");
+
+        // page.AddCommand<DeletePageCommand>("delete")
+        //     .WithDescription("Deletes a page");
+    });
 });
 
 return app.Run(args);
